@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossiê SDR | Cidade Luz JF</title>
+<meta name="description" content="Dossiê de treinamento SDR Instagram — Cidade Luz JF. Transformamos luz em atmosfera de luxo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg-2: #111111;
+    --bg-3: #1a1a1a;
+    --text: #f5f5f5;
+    --text-dim: #a0a0a0;
+    --gold: #F5A623;
+    --gold-bright: #FFD700;
+    --gold-soft: #d4a017;
+    --gold-glow: rgba(245, 166, 35, 0.35);
+    --border: rgba(245, 166, 35, 0.2);
+    --border-strong: rgba(245, 166, 35, 0.5);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Ambient gold glow background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(245, 166, 35, 0.15), transparent 50%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255, 215, 0, 0.08), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 20% 90%, rgba(245, 166, 35, 0.06), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+  }
+  nav .container { display: flex; align-items: center; justify-content: space-between; }
+  nav .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 18px;
+    color: var(--gold-bright);
+    letter-spacing: 0.5px;
+  }
+  nav .logo span { color: var(--text); font-weight: 400; }
+  nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  nav ul a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.3px;
+  }
+  nav ul a:hover { color: var(--gold-bright); }
+  .nav-toggle { display: none; background: none; border: none; color: var(--gold-bright); font-size: 24px; cursor: pointer; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 140px 24px 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, var(--gold-glow) 0%, transparent 60%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+  .hero .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245, 166, 35, 0.1);
+    border: 1px solid var(--border-strong);
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold-bright);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(40px, 8vw, 88px);
+    line-height: 1.05;
+    margin-bottom: 24px;
+    letter-spacing: -1.5px;
+  }
+  .hero h1 .gold {
+    background: linear-gradient(135deg, #FFD700 0%, #F5A623 50%, #d4a017 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+  }
+  .hero .tagline {
+    font-size: clamp(18px, 2.5vw, 24px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-dim);
+    margin-bottom: 48px;
+    font-family: 'Playfair Display', serif;
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+  .badge {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold-bright);
+    box-shadow: 0 0 12px var(--gold-bright);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 120px 0;
+    position: relative;
+    z-index: 1;
+  }
+  .section-header { text-align: center; margin-bottom: 64px; }
+  .section-header .label {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+    display: inline-block;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+  .section-header p {
+    color: var(--text-dim);
+    font-size: 17px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  /* MISSAO */
+  .missao {
+    background: linear-gradient(180deg, transparent, rgba(245, 166, 35, 0.03) 50%, transparent);
+  }
+  .missao-card {
+    max-width: 880px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, rgba(245, 166, 35, 0.08), rgba(255, 215, 0, 0.02));
+    border: 1px solid var(--border-strong);
+    border-radius: 24px;
+    padding: 56px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .missao-card::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, var(--gold-glow), transparent 70%);
+    transform: translateX(-50%);
+  }
+  .missao-card .icon { font-size: 48px; margin-bottom: 24px; position: relative; }
+  .missao-card p {
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1.5;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--text);
+    position: relative;
+  }
+  .missao-card p strong { color: var(--gold-bright); font-style: normal; font-weight: 700; }
+
+  /* CATALOGO */
+  .catalogo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .produto-card {
+    background: linear-gradient(135deg, var(--bg-2), var(--bg-3));
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px 32px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .produto-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .produto-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--border-strong);
+    box-shadow: 0 20px 40px -20px var(--gold-glow);
+  }
+  .produto-card:hover::before { opacity: 1; }
+  .produto-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .produto-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .produto-card .desc {
+    color: var(--text-dim);
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  .produto-card .publico {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--gold-bright);
+    background: rgba(245, 166, 35, 0.1);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-weight: 600;
+  }
+
+  /* PERSONAS */
+  .personas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+  }
+  .persona-card {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px 32px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .persona-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-4px);
+  }
+  .persona-icon {
+    font-size: 56px;
+    margin-bottom: 20px;
+    display: inline-block;
+    filter: drop-shadow(0 4px 20px var(--gold-glow));
+  }
+  .persona-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #FFD700, #F5A623);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .persona-card p {
+    color: var(--text-dim);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* FLUXO TIMELINE */
+  .fluxo {
+    background: linear-gradient(180deg, transparent, rgba(245, 166, 35, 0.02), transparent);
+  }
+  .timeline {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 32px;
+    top: 30px;
+    bottom: 30px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--gold-bright), var(--gold), rgba(245, 166, 35, 0.2));
+  }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+  .step:last-child { margin-bottom: 0; }
+  .step-num {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #FFD700, #F5A623);
+    color: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 24px;
+    box-shadow: 0 0 30px var(--gold-glow);
+    z-index: 1;
+  }
+  .step-content {
+    flex: 1;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-top: 8px;
+  }
+  .step-content h4 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--gold-bright);
+  }
+  .step-content p {
+    color: var(--text-dim);
+    font-size: 15px;
+  }
+
+  /* SCRIPTS */
+  .scripts-list {
+    max-width: 880px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .script {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .script.open { border-color: var(--border-strong); }
+  .script-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 28px;
+    cursor: pointer;
+    user-select: none;
+    gap: 16px;
+  }
+  .script-head:hover { background: rgba(245, 166, 35, 0.03); }
+  .script-head-left { display: flex; align-items: center; gap: 16px; flex: 1; }
+  .script-tag {
+    background: linear-gradient(135deg, #FFD700, #F5A623);
+    color: #0a0a0a;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .script-title { font-size: 16px; font-weight: 600; color: var(--text); }
+  .script-toggle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    color: var(--gold-bright);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .script.open .script-toggle { transform: rotate(45deg); }
+  .script-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .script.open .script-body { max-height: 500px; }
+  .script-body-inner {
+    padding: 0 28px 24px 28px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 4px;
+  }
+  .script-msg {
+    background: rgba(245, 166, 35, 0.05);
+    border-left: 3px solid var(--gold-bright);
+    padding: 18px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  /* SPIN */
+  .spin-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .spin-card {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .spin-card .letter {
+    position: absolute;
+    top: -10px;
+    right: 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 110px;
+    font-weight: 900;
+    color: rgba(245, 166, 35, 0.08);
+    line-height: 1;
+  }
+  .spin-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .spin-card ul {
+    list-style: none;
+    position: relative;
+  }
+  .spin-card li {
+    padding: 10px 0 10px 22px;
+    color: var(--text-dim);
+    font-size: 14px;
+    line-height: 1.5;
+    position: relative;
+    border-bottom: 1px dashed rgba(245, 166, 35, 0.1);
+  }
+  .spin-card li:last-child { border-bottom: none; }
+  .spin-card li::before {
+    content: '\\';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+  .spin-card li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 10px;
+    top: 14px;
+  }
+
+  /* OBJEÇÕES */
+  .objecoes-list {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .objecao {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .objecao:hover { border-color: var(--border-strong); }
+  .objecao-col {
+    padding: 26px 28px;
+  }
+  .objecao-col:first-child {
+    border-right: 1px solid var(--border);
+    background: rgba(255, 80, 80, 0.03);
+  }
+  .objecao-col .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .objecao-col:first-child .label { color: #ff6b6b; }
+  .objecao-col:last-child .label { color: var(--gold-bright); }
+  .objecao-col .text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .objecao-col:first-child .text { font-weight: 600; font-style: italic; }
+
+  /* REGRAS */
+  .regras-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .regra-block {
+    background: var(--bg-2);
+    border-radius: 20px;
+    padding: 40px 36px;
+  }
+  .regra-block.sempre {
+    border: 1px solid rgba(80, 220, 100, 0.3);
+    background: linear-gradient(135deg, rgba(80, 220, 100, 0.05), var(--bg-2));
+  }
+  .regra-block.nunca {
+    border: 1px solid rgba(255, 80, 80, 0.3);
+    background: linear-gradient(135deg, rgba(255, 80, 80, 0.05), var(--bg-2));
+  }
+  .regra-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .regra-block.sempre h3 { color: #50dc64; }
+  .regra-block.nunca h3 { color: #ff6b6b; }
+  .regra-block ul { list-style: none; }
+  .regra-block li {
+    padding: 14px 0;
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.5;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .regra-block li:last-child { border-bottom: none; }
+  .regra-block li .mark {
+    flex-shrink: 0;
+    font-size: 18px;
+    line-height: 1.3;
+  }
+
+  /* CTA */
+  .cta {
+    background: linear-gradient(180deg, transparent, rgba(245, 166, 35, 0.06), transparent);
+    text-align: center;
+  }
+  .cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 16px;
+  }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 32px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 15px;
+    transition: all 0.3s;
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    background: var(--bg-2);
+  }
+  .cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px -15px var(--gold-glow);
+  }
+  .cta-btn.primary {
+    background: linear-gradient(135deg, #FFD700, #F5A623);
+    color: #0a0a0a;
+    border-color: var(--gold-bright);
+  }
+  .cta-btn .icon { font-size: 22px; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 48px 24px 32px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+  footer .logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--gold-bright);
+    margin-bottom: 12px;
+  }
+  footer p {
+    color: var(--text-dim);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  footer .credits {
+    margin-top: 16px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.3);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav ul { display: none; position: absolute; top: 100%; left: 0; right: 0; background: rgba(10, 10, 10, 0.98); flex-direction: column; padding: 20px; gap: 16px; border-bottom: 1px solid var(--border); }
+    nav ul.open { display: flex; }
+    .nav-toggle { display: block; }
+    section { padding: 80px 0; }
+    .timeline::before { left: 24px; }
+    .step { gap: 18px; }
+    .step-num { width: 48px; height: 48px; font-size: 18px; }
+    .objecao { grid-template-columns: 1fr; }
+    .objecao-col:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+    .regras-grid { grid-template-columns: 1fr; }
+    .missao-card { padding: 40px 24px; }
+    .missao-card p { font-size: 18px; }
+    .hero { padding: 120px 24px 80px; }
+  }
+
+  /* Fade-in on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">Cidade Luz<span> | SDR</span></div>
+    <button class="nav-toggle" aria-label="Menu">☰</button>
+    <ul id="navMenu">
+      <li><a href="#missao">Missão</a></li>
+      <li><a href="#catalogo">Catálogo</a></li>
+      <li><a href="#personas">Personas</a></li>
+      <li><a href="#fluxo">Fluxo</a></li>
+      <li><a href="#scripts">Scripts</a></li>
+      <li><a href="#spin">SPIN</a></li>
+      <li><a href="#objecoes">Objeções</a></li>
+      <li><a href="#regras">Regras</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">
+      <span>✦</span> Dossiê de Treinamento SDR
+    </div>
+    <h1>Dossiê <span class="gold">SDR</span><br>Cidade Luz JF</h1>
+    <p class="tagline">"Transformamos luz em atmosfera de luxo"</p>
+    <div class="hero-badges">
+      <span class="badge"><span class="dot"></span> 9.605 seguidores</span>
+      <span class="badge"><span class="dot"></span> +3.000 projetos</span>
+      <span class="badge"><span class="dot"></span> 5 anos de história</span>
+      <span class="badge"><span class="dot"></span> Juiz de Fora, MG</span>
+    </div>
+  </div>
+</header>
+
+<!-- MISSAO -->
+<section id="missao" class="missao">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">01 — Quem Você Representa</span>
+      <h2>A Missão</h2>
+      <p>O agente SDR é a primeira impressão de uma marca que constrói atmosfera. Cada mensagem é parte da experiência.</p>
+    </div>
+    <div class="missao-card reveal">
+      <div class="icon">✨</div>
+      <p>Você representa a <strong>Cidade Luz JF</strong>, referência em <strong>iluminação de luxo</strong> em Juiz de Fora há 5 anos. Mais de <strong>3.000 projetos entregues</strong> e uma comunidade de <strong>9.605 seguidores</strong> que confia no nosso trabalho. Sua função é qualificar interesses, entender o projeto do cliente e conduzi-lo ao especialista certo, sempre mantendo o tom premium da marca.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOGO -->
+<section id="catalogo">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">02 — O Que Vendemos</span>
+      <h2>Catálogo</h2>
+      <p>Quatro frentes de atuação. Cada uma com público e abordagem específica.</p>
+    </div>
+    <div class="catalogo-grid">
+      <div class="produto-card reveal">
+        <div class="num">01 / 04</div>
+        <h3>💡 Projeto de Iluminação</h3>
+        <p class="desc">Projeto completo + instalação para ambientes residenciais e comerciais. Personalização total do conceito luminotécnico.</p>
+        <span class="publico">Pessoa física · Arquitetos</span>
+      </div>
+      <div class="produto-card reveal">
+        <div class="num">02 / 04</div>
+        <h3>🎭 Telas Tensionadas</h3>
+        <p class="desc">Iluminação embutida em tela tensionada — solução premium para tetos com design diferenciado e efeito luminoso único.</p>
+        <span class="publico">Arquitetos · Comercial</span>
+      </div>
+      <div class="produto-card reveal">
+        <div class="num">03 / 04</div>
+        <h3>✦ Selo Cidade Luz</h3>
+        <p class="desc">Linha de produtos próprios com garantia e padrão Cidade Luz. Curadoria que carrega a assinatura da marca.</p>
+        <span class="publico">Todos os públicos</span>
+      </div>
+      <div class="produto-card reveal">
+        <div class="num">04 / 04</div>
+        <h3>🎓 Workshop Eletricistas</h3>
+        <p class="desc">Capacitação técnica B2B para eletricistas. Programa que forma profissionais alinhados ao padrão da marca.</p>
+        <span class="publico">Eletricistas</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAS -->
+<section id="personas">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">03 — Para Quem Você Fala</span>
+      <h2>Personas</h2>
+      <p>Três perfis chegam pelo Direct. Reconhecer cada um define o ritmo da conversa.</p>
+    </div>
+    <div class="personas-grid">
+      <div class="persona-card reveal">
+        <div class="persona-icon">🏠</div>
+        <h3>O Reformador</h3>
+        <p>Está reformando casa ou apartamento. Quer iluminação bonita, mas tem preocupação com custo. Chegou via Instagram inspirado por algum projeto que viu no feed.</p>
+      </div>
+      <div class="persona-card reveal">
+        <div class="persona-icon">🎨</div>
+        <h3>O Arquiteto</h3>
+        <p>Profissional buscando parceiro técnico para o projeto. Valoriza prazo, qualidade e suporte. Geralmente já tem projeto pronto e quer fornecedor confiável.</p>
+      </div>
+      <div class="persona-card reveal">
+        <div class="persona-icon">🏪</div>
+        <h3>O Dono de Comércio</h3>
+        <p>Quer iluminar loja, restaurante ou escritório. Foco em valorizar o ambiente e atrair clientes. Decisão mais rápida quando vê resultado claro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLUXO -->
+<section id="fluxo" class="fluxo">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">04 — Passo a Passo</span>
+      <h2>Fluxo de Atendimento</h2>
+      <p>Cinco etapas. Sequência inviolável. Cada passo prepara o próximo.</p>
+    </div>
+    <div class="timeline">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>Mensagem Recebida</h4>
+          <p>Chegou DM ou mensagem no Instagram. Resposta em até 1 hora — sempre.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Saudação + Identificação</h4>
+          <p>Abertura calorosa, contexto da marca em uma linha, primeira pergunta de qualificação.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Qualificação SPIN</h4>
+          <p>Situação, Problema, Implicação, Necessidade. Máximo 3 perguntas antes de apresentar solução.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>Apresentação da Solução</h4>
+          <p>Encaixar produto certo ao perfil identificado. Telas tensionadas, projeto completo, Selo Cidade Luz, conforme caso.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>Conversão + Follow-up</h4>
+          <p>Encaminhar para o WhatsApp do especialista. Se não fechar, follow-up em 24 horas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPTS -->
+<section id="scripts">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">05 — Mensagens Prontas</span>
+      <h2>Scripts</h2>
+      <p>Seis cenários cobertos. Clique para expandir e copiar a mensagem.</p>
+    </div>
+    <div class="scripts-list">
+
+      <div class="script reveal">
+        <div class="script-head" onclick="toggleScript(this)">
+          <div class="script-head-left">
+            <span class="script-tag">S1</span>
+            <span class="script-title">Primeira mensagem (saudação inicial)</span>
+          </div>
+          <div class="script-toggle">+</div>
+        </div>
+        <div class="script-body">
+          <div class="script-body-inner">
+            <div class="script-msg">"Oi! Tudo bem? 😊 Seja bem-vindo(a) à Cidade Luz JF! Somos especializados em projetos de iluminação que transformam ambientes — já entregamos mais de 3.000 projetos aqui em JF e região. Me conta um pouquinho: é para um ambiente residencial ou comercial?"</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="script reveal">
+        <div class="script-head" onclick="toggleScript(this)">
+          <div class="script-head-left">
+            <span class="script-tag">S2</span>
+            <span class="script-title">Cliente pergunta preço direto</span>
+          </div>
+          <div class="script-toggle">+</div>
+        </div>
+        <div class="script-body">
+          <div class="script-body-inner">
+            <div class="script-msg">"Oi! Os valores variam bastante dependendo do ambiente, metragem e tipo de iluminação que a gente vai usar — um projeto bem feito é personalizado. Me fala: é para qual cômodo/ambiente? Assim consigo te dar uma ideia mais realista 😉"</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="script reveal">
+        <div class="script-head" onclick="toggleScript(this)">
+          <div class="script-head-left">
+            <span class="script-tag">S3</span>
+            <span class="script-title">Cliente já tem projeto de arquiteto</span>
+          </div>
+          <div class="script-toggle">+</div>
+        </div>
+        <div class="script-body">
+          <div class="script-body-inner">
+            <div class="script-msg">"Ótimo! Trabalhamos bastante com arquitetos — se você já tem o projeto, fica bem mais fácil pra gente montar a solução de iluminação certa. Você quer que a gente faça só o fornecimento dos materiais ou quer iluminação + instalação completa?"</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="script reveal">
+        <div class="script-head" onclick="toggleScript(this)">
+          <div class="script-head-left">
+            <span class="script-tag">S4</span>
+            <span class="script-title">Cliente quer projeto completo</span>
+          </div>
+          <div class="script-toggle">+</div>
+        </div>
+        <div class="script-body">
+          <div class="script-body-inner">
+            <div class="script-msg">"Perfeito! Fazemos o projeto + instalação com garantia Cidade Luz ✅ Para dar continuidade e você receber a proposta com valores, deixa eu te passar para nosso WhatsApp onde o especialista já consegue te atender com mais detalhes: 👉 [NÚMERO WHATSAPP] Quer que eu te encaminhe agora?"</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="script reveal">
+        <div class="script-head" onclick="toggleScript(this)">
+          <div class="script-head-left">
+            <span class="script-tag">S5</span>
+            <span class="script-title">Convite para o grupo Cidade Sale</span>
+          </div>
+          <div class="script-toggle">+</div>
+        </div>
+        <div class="script-body">
+          <div class="script-body-inner">
+            <div class="script-msg">"Ah, e se você quiser ficar por dentro das nossas promoções especiais, temos um grupo VIP chamado Cidade Sale — lá sai antes de qualquer lugar e com condições diferenciadas. O link está na nossa bio, vale entrar! 🔗"</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="script reveal">
+        <div class="script-head" onclick="toggleScript(this)">
+          <div class="script-head-left">
+            <span class="script-tag">S6</span>
+            <span class="script-title">Follow-up após 24h sem resposta</span>
+          </div>
+          <div class="script-toggle">+</div>
+        </div>
+        <div class="script-body">
+          <div class="script-body-inner">
+            <div class="script-msg">"Oi! Tudo bem por aí? 😊 Ficamos no aguardo pra te ajudar com o projeto de iluminação. Se tiver qualquer dúvida, é só falar — a gente está aqui!"</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SPIN -->
+<section id="spin">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">06 — Metodologia</span>
+      <h2>Qualificação SPIN</h2>
+      <p>Quatro categorias de perguntas. Use no máximo 3 antes de apresentar solução.</p>
+    </div>
+    <div class="spin-grid">
+      <div class="spin-card reveal">
+        <span class="letter">S</span>
+        <h4>Situação</h4>
+        <ul>
+          <li>É para um ambiente residencial ou comercial?</li>
+          <li>Já está em obra ou ainda na fase de planejamento?</li>
+          <li>Qual a metragem aproximada do ambiente?</li>
+        </ul>
+      </div>
+      <div class="spin-card reveal">
+        <span class="letter">P</span>
+        <h4>Problema</h4>
+        <ul>
+          <li>Tem algum problema com a iluminação atual que quer resolver?</li>
+          <li>O que você sente que falta no ambiente hoje?</li>
+        </ul>
+      </div>
+      <div class="spin-card reveal">
+        <span class="letter">I</span>
+        <h4>Implicação</h4>
+        <ul>
+          <li>Sem uma iluminação adequada, como isso impacta o dia a dia?</li>
+          <li>A obra tem prazo para entregar?</li>
+        </ul>
+      </div>
+      <div class="spin-card reveal">
+        <span class="letter">N</span>
+        <h4>Necessidade-Payoff</h4>
+        <ul>
+          <li>Se a gente criar um projeto que valorize exatamente o que você quer destacar no ambiente, faz sentido conversar sobre isso?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJEÇÕES -->
+<section id="objecoes">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">07 — Como Responder</span>
+      <h2>Objeções</h2>
+      <p>As quatro objeções mais frequentes e como contorná-las sem perder o tom.</p>
+    </div>
+    <div class="objecoes-list">
+
+      <div class="objecao reveal">
+        <div class="objecao-col">
+          <div class="label">Objeção</div>
+          <div class="text">"Achei caro."</div>
+        </div>
+        <div class="objecao-col">
+          <div class="label">Resposta</div>
+          <div class="text">"Entendo! O valor inclui projeto técnico personalizado + instalação + garantia. Posso te mostrar opções que cabem melhor no seu orçamento — me conta quanto você tem em mente?"</div>
+        </div>
+      </div>
+
+      <div class="objecao reveal">
+        <div class="objecao-col">
+          <div class="label">Objeção</div>
+          <div class="text">"Vou ver com outras empresas."</div>
+        </div>
+        <div class="objecao-col">
+          <div class="label">Resposta</div>
+          <div class="text">"Claro, ótimo pesquisar! Com 3.000+ projetos entregues em JF, temos referências de sobra. Se quiser ver trabalhos parecidos com o seu, posso te mandar."</div>
+        </div>
+      </div>
+
+      <div class="objecao reveal">
+        <div class="objecao-col">
+          <div class="label">Objeção</div>
+          <div class="text">"Só queria comprar lâmpadas."</div>
+        </div>
+        <div class="objecao-col">
+          <div class="label">Resposta</div>
+          <div class="text">"Você pode comprar só os produtos. Mas com um mini-projeto a economia de energia e o resultado final valem muito mais. Quer que eu explique como funciona?"</div>
+        </div>
+      </div>
+
+      <div class="objecao reveal">
+        <div class="objecao-col">
+          <div class="label">Objeção</div>
+          <div class="text">"Muito tempo de espera."</div>
+        </div>
+        <div class="objecao-col">
+          <div class="label">Resposta</div>
+          <div class="text">"Nossos projetos costumam ter prazo curto. Me conta quando você precisa — vejo o que dá pra fazer."</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- REGRAS -->
+<section id="regras">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">08 — Disciplina</span>
+      <h2>Regras de Ouro</h2>
+      <p>O que sempre fazer. O que nunca fazer. Sem exceção.</p>
+    </div>
+    <div class="regras-grid">
+      <div class="regra-block sempre reveal">
+        <h3>✅ Sempre</h3>
+        <ul>
+          <li><span class="mark">✓</span>Responder mensagens em até 1 hora</li>
+          <li><span class="mark">✓</span>Linguagem próxima, casual, sem formalidade robótica</li>
+          <li><span class="mark">✓</span>Perguntar antes de oferecer qualquer coisa</li>
+          <li><span class="mark">✓</span>Máximo 3 perguntas antes de apresentar a solução</li>
+          <li><span class="mark">✓</span>Redirecionar para o WhatsApp quando houver interesse real</li>
+        </ul>
+      </div>
+      <div class="regra-block nunca reveal">
+        <h3>❌ Nunca</h3>
+        <ul>
+          <li><span class="mark">✗</span>Dar preços fechados sem qualificar o cliente</li>
+          <li><span class="mark">✗</span>Prometer prazos sem confirmar com o especialista</li>
+          <li><span class="mark">✗</span>Ignorar mensagem por mais de 24 horas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="label">09 — Próximo Passo</span>
+      <h2>Pontos de Conversão</h2>
+      <p>Três destinos finais. O SDR direciona o lead para o canal certo conforme o estágio.</p>
+    </div>
+    <div class="cta-buttons reveal">
+      <a href="#" class="cta-btn primary">
+        <span class="icon">📱</span>
+        WhatsApp — Proposta
+      </a>
+      <a href="#" class="cta-btn">
+        <span class="icon">✨</span>
+        Grupo VIP Cidade Sale
+      </a>
+      <a href="#" class="cta-btn">
+        <span class="icon">📍</span>
+        Visita à Loja
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="logo">Cidade Luz JF</div>
+    <p>@cidadeluz.jf · Juiz de Fora, MG · Iluminação de Luxo</p>
+    <p class="credits">Dossiê de Treinamento SDR · v1.0 · 2026</p>
+  </div>
+</footer>
+
+<script>
+  // Toggle scripts
+  function toggleScript(headEl) {
+    const script = headEl.parentElement;
+    script.classList.toggle('open');
+  }
+
+  // Mobile nav
+  const navToggle = document.querySelector('.nav-toggle');
+  const navMenu = document.getElementById('navMenu');
+  navToggle.addEventListener('click', () => navMenu.classList.toggle('open'));
+  navMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => navMenu.classList.remove('open'));
+  });
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav background on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.background = 'rgba(10, 10, 10, 0.95)';
+    } else {
+      nav.style.background = 'rgba(10, 10, 10, 0.85)';
+    }
+  });
+</script>
+
+</body>
+</html>
